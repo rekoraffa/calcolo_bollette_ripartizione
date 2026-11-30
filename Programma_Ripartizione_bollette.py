@@ -32,13 +32,19 @@ def scheda_inquilino(titolo, consumo, perc, importo):
 
 st.title("Ripartizione bolletta tra inquilini")
 
+# Nasconde la scritta "Press Enter to submit form"
+st.markdown(
+    "<style>div[data-testid='InputInstructions'] {display:none;}</style>",
+    unsafe_allow_html=True
+)
+
 # ---------------- INPUT (dentro un form: Invio = Calcola) ----------------
 with st.form("form_bolletta"):
     st.subheader("Dati da inserire")
-    str_ini1 = st.text_input("Lettura iniziale inquilino 1 [kWh]", placeholder="inserisci qui")
-    str_fin1 = st.text_input("Lettura finale inquilino 1 [kWh]", placeholder="inserisci qui")
-    str_ini2 = st.text_input("Lettura iniziale inquilino 2 [kWh]", placeholder="inserisci qui")
-    str_fin2 = st.text_input("Lettura finale inquilino 2 [kWh]", placeholder="inserisci qui")
+    str_ini1 = st.text_input("Lettura iniziale inquilino 1", placeholder="inserisci qui")
+    str_fin1 = st.text_input("Lettura finale inquilino 1 ", placeholder="inserisci qui")
+    str_ini2 = st.text_input("Lettura iniziale inquilino 2 ", placeholder="inserisci qui")
+    str_fin2 = st.text_input("Lettura finale inquilino 2 ", placeholder="inserisci qui")
     str_bolletta = st.text_input("Bolletta ricevuta [EURO]", placeholder="inserisci qui")
     calcola = st.form_submit_button("Calcola", type="primary")
 
@@ -68,7 +74,8 @@ if calcola:
         perc1 = consumo1 / totale_consumi * 100
         perc2 = 100 - perc1
 
-        # Il secondo importo è calcolato per differenza: la somma torna sempre alla bolletta
+        # Il secondo importo è calcolato per differenza:
+        # la somma torna sempre alla bolletta
         importo1 = round(bolletta * perc1 / 100, 2)
         importo2 = round(bolletta - importo1, 2)
 
